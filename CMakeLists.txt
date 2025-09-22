@@ -3,7 +3,15 @@ project(sockets)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(sockets main.cpp
-        Client.h
+add_executable(server
+        main.cpp
         Server.h
-        Core.h)
+        Core.h
+        )
+
+add_executable(client
+        client.cpp
+        Core.h
+)
+
+add_custom_target(sockets ALL DEPENDS server client)
